@@ -1,0 +1,124 @@
+const apiResponse = {
+  status: "success",
+  timestamp: "2026-01-29T10:30:00Z",
+  data: {
+    users: [
+      {
+        id: 101,
+        profile: {
+          firstName: "Nayem",
+          lastName: "Rahman",
+          age: 26,
+          contact: {
+            email: "nayem@example.com",
+            phone: "01700000000",
+          },
+        },
+        roles: ["admin", "editor"],
+        isActive: true,
+      },
+      {
+        id: 102,
+        profile: {
+          firstName: "Sara",
+          lastName: "Islam",
+          contact: {
+            email: "sara@example.com",
+          },
+        },
+        roles: ["viewer"],
+        isActive: false,
+      },
+    ],
+    meta: {
+      totalUsers: 2,
+      page: 1,
+      limit: 10,
+    },
+  },
+};
+
+
+✅ Task 1 — Deep Object Destructuring
+
+Extract these into variables:
+
+status
+
+totalUsers
+
+First user’s firstName, email
+
+Second user’s phone (default = "Not Provided")
+
+✅ Task 2 — Rename While Destructuring
+
+From first user:
+
+Rename firstName → fName
+
+Rename lastName → lName
+
+✅ Task 3 — Array Destructuring + Rest
+
+From first user roles:
+
+["admin", "editor"]
+
+
+Extract:
+
+primaryRole
+
+otherRoles (array of remaining roles)
+
+✅ Task 4 — Object Rest Operator
+
+From first user object, separate:
+
+id
+
+everything else into restUserData
+
+✅ Task 5 — Spread Operator (Clone & Modify)
+
+Create a new user object based on first user:
+
+Change id to 999
+
+Add role "super-admin"
+
+Do NOT mutate original
+
+✅ Task 6 — Function Parameter Destructuring
+
+Write a function that receives a user and logs:
+
+Full Name: Nayem Rahman
+Email: nayem@example.com
+Primary Role: admin
+
+
+Function should destructure inside parameter list.
+
+✅ Task 7 — Nested Array Destructuring from API
+
+From:
+
+apiResponse.data.users
+
+
+Extract:
+
+firstUser
+
+secondUser
+
+otherUsers (should be empty array)
+
+✅ Task 8 — Spread for Merging API Filters
+const defaultFilters = { page: 1, limit: 10, sort: "asc" };
+const userFilters = { limit: 5, search: "nayem" };
+
+
+Create finalFilters where userFilters override defaults
